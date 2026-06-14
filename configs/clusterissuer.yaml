@@ -1,0 +1,19 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: smdrouis@gmail.com
+    privateKeySecretRef:
+      name: letsencrypt-prod-account-key
+    solvers:
+    - dns01:
+        azureDNS:
+          subscriptionID: 8dc6f963-9b69-444b-a42f-e5a461464aac
+          resourceGroupName: nextgen-dev
+          hostedZoneName: smart-nextgen.com
+          environment: AzurePublicCloud
+          managedIdentity:
+            clientID: 4eecacb7-37d4-4bcd-b49c-a754cb8c9961

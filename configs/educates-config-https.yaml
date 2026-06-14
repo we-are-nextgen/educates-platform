@@ -1,0 +1,16 @@
+clusterInfrastructure:
+  provider: generic
+
+clusterIngress:
+  domain: educates.smart-nextgen.com
+  class: webapprouting.kubernetes.azure.com
+  protocol: https
+  tlsCertificateRef:
+    name: educates-wildcard-tls
+    namespace: educates-secrets
+
+clusterPackages:
+  contour:
+    enabled: false
+  kyverno:
+    enabled: true
