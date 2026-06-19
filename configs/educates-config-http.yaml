@@ -1,0 +1,12 @@
+clusterInfrastructure:
+  provider: generic
+
+clusterIngress:
+  domain: educates.smart-nextgen.com
+  class: webapprouting.kubernetes.azure.com
+
+clusterPackages:
+  contour:
+    enabled: false
+  kyverno:
+    enabled: true
